@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>串口终端</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body data-page="terminal">
+    <div class="shell terminal-shell">
+      <header class="hero compact">
+        <div>
+          <p class="eyebrow">Serial Terminal</p>
+          <h1 id="terminalTitle">串口终端</h1>
+          <p id="terminalSubtitle" class="subtitle">正在连接串口会话...</p>
+        </div>
+        <div class="hero-actions">
+          <button id="backButton" class="ghost-button" type="button">返回首页</button>
+          <button id="disconnectButton" class="primary-button" type="button">断开连接</button>
+        </div>
+      </header>
+
+      <main class="panel terminal-panel">
+        <div class="terminal-status">
+          <span id="terminalStatus">等待连接</span>
+          <span>快捷键: 页面聚焦后可直接输入，`Ctrl+]` 为本地 CLI 退出键，网页端使用“断开连接”。</span>
+        </div>
+        <pre id="terminalOutput" class="terminal-output"></pre>
+        <textarea id="terminalInput" class="terminal-input" spellcheck="false" autofocus></textarea>
+      </main>
+    </div>
+    <script src="/static/terminal.js" defer></script>
+  </body>
+</html>
