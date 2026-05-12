@@ -6,6 +6,9 @@ INSTALL_DIR="/opt/${APP_NAME}"
 VENV_DIR="${INSTALL_DIR}/.venv"
 SERVICE_NAME="armbian-serial-web.service"
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
+PIP_DEFAULT_TIMEOUT="${PIP_DEFAULT_TIMEOUT:-180}"
+PIP_RETRIES="${PIP_RETRIES:-6}"
 
 if [[ "${EUID}" -ne 0 ]]; then
   echo "请使用 root 或 sudo 运行安装脚本，例如: sudo bash install.sh"
@@ -34,6 +37,14 @@ esac
 log() {
   echo
   echo "[${APP_NAME}] $1"
+}
+
+pip_install() {
+  "${VENV_DIR}/bin/python" -m pip install \
+    --default-timeout "${PIP_DEFAULT_TIMEOUT}" \
+    --retries "${PIP_RETRIES}" \
+    --index-url "${PIP_INDEX_URL}" \
+    "$@"
 }
 
 copy_project() {
@@ -87,8 +98,9 @@ install_system_packages() {
 install_python_env() {
   log "创建虚拟环境并安装程序"
   python3 -m venv "${VENV_DIR}"
-  "${VENV_DIR}/bin/pip" install --upgrade pip
-  "${VENV_DIR}/bin/pip" install "${INSTALL_DIR}"
+  echo "使用 PyPI 镜像: ${PIP_INDEX_URL}"
+  echo "pip 超时设置: ${PIP_DEFAULT_TIMEOUT} 秒，重试次数: ${PIP_RETRIES}"
+  pip_install "${INSTALL_DIR}"
 }
 
 ensure_serial_access() {
